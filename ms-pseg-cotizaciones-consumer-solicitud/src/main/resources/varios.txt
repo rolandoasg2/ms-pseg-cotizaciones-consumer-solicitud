@@ -1,0 +1,28 @@
+
+http://localhost:8081/ms-pseg-cotizaciones-mantenedor/swagger-ui/index.html
+
+curl -v http://localhost:8081/ms-pseg-cotizaciones-mantenedor/actuator/health
+curl -v -u usuario:contraseña http://nexus.bch.bancodechile.cl:8081/repository/maven-public/
+ping nexus.bch.bancodechile.cl
+telnet nexus.bch.bancodechile.cl 8081
+
+compilar saltando reglas: 
+  mvn -U clean package  -DskipTests=true -Denforcer.skip=true -Dpmd.skip=true -Dcpd.skip=true -Dcheckstyle.skip=true -Djacoco.skip=true
+  mvn -U clean package  -DskipTests=true -Denforcer.skip=true -Dpmd.skip=true -Dcpd.skip=true -Dcheckstyle.skip=true
+  mvn clean install -DskipTests
+  mvn install -DskipTests
+tree /F
+
+APPS_PROPS D:\u\PROPERTIES
+
+curl http://localhost:8089/ms-pseg-cotizaciones-mantenedor/ms/ping
+curl http://192.168.1.36:8080/ms-pseg-cotizaciones-mantenedor/ms/ping
+-------------------------------------------------------------------------
+https://jsonviewer.stack.hu/?trk=public_post_comment-text
+------------------------------------------------------------------
+C:\Users\rolando.sobarzo>netstat -ano | findstr :8083
+  TCP    0.0.0.0:8083           0.0.0.0:0              LISTENING       14120
+  TCP    [::]:8083              [::]:0                 LISTENING       14120
+
+C:\Users\rolando.sobarzo>taskkill /PID 14120 /F
+Correcto: se terminó el proceso con PID 14120.

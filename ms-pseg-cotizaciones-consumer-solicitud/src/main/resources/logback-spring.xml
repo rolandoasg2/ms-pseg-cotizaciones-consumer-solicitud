@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  ==============================================================================
+  LOGGING - ESTÁNDAR BANCO DE CHILE
+  ==============================================================================
+  - Este archivo usa placeholders @project.artifactId@ y @project.version@.
+  - SIN VPN (local/desacoplado): Maven hará el reemplazo usando delimitador '@'
+    configurado en el pom.xml (ver POM "SIN VPN BANCO").
+  - CON VPN (ambiente Banco): el parent corporativo suele proveer ese filtrado.
+    Si el parent no lo entrega, mantén la config del maven-resources-plugin.
+  - REQUIERE variable de entorno LOGS_APP_BANCO apuntando a la carpeta de logs.
+  ==============================================================================
+-->
+<configuration>
+
+    <include resource="org/springframework/boot/logging/logback/defaults.xml" />
+    <include resource="org/springframework/boot/logging/logback/console-appender.xml" />
+	
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSSXXX,America/Santiago} %clr(${LOG_LEVEL_PATTERN:-%5p}) [%t] [traceId: %X{traceId}] %-40.40logger{39} : %m%n</pattern>
+        </encoder>
+        <prudent>false</prudent>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!-- @...@ → reemplazado por Maven -->
+            <fileNamePattern>${LOGS_APP_BANCO}/@project.artifactId@-@project.version@-${HOSTNAME}_%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+    <appender name="minimal" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <encoder>
+            <pattern>%m%n</pattern>
+        </encoder>
+        <prudent>false</prudent>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!-- @...@ → reemplazado por Maven -->
+            <fileNamePattern>${LOGS_APP_BANCO}/@project.artifactId@_std_@project.version@-${HOSTNAME}_%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>90</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>[tipo=aplicativo] %d{yyyy-MM-dd HH:mm:ss.SSSXXX,America/Santiago} %clr(${LOG_LEVEL_PATTERN:-%5p}) [%t] [!dt dt.trace_id=%X{traceId:-},dt.span_id=%X{spanId:-}] %-40.40logger{39} : %m%n</pattern>
+		</encoder>
+	</appender>
+
+    <appender name="CONSOLE-STD" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>[tipo=standard][!dt dt.trace_id=%X{traceId:-},dt.span_id=%X{spanId:-}] %m%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Si NO usas el archivo *_std_*, puedes comentar este logger para no generar ese archivo -->
+    <logger name="std.logger" level="ALL" additivity="false">
+        <appender-ref ref="minimal" />
+        <appender-ref ref="CONSOLE-STD" />
+    </logger>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE" />
+    </root>
+
+    <jmxConfigurator />
+</configuration>

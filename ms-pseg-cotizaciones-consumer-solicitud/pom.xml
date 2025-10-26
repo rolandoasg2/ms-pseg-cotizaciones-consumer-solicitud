@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>cl.bch.cloud</groupId>
+    <artifactId>ms-pseg-cotizaciones-consumer-solicitud</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>ms-pseg-cotizaciones-consumer-solicitud</name>
+    <description>Proyecto Spring ms-pseg-cotizaciones-consumer-solicitud</description>
+
+    <!-- Parent corporativo -->
+    <parent>
+        <groupId>cl.bch.cloud</groupId>
+        <artifactId>bch-ms-parent</artifactId>
+        <version>1.3.0</version>
+        <relativePath/>
+    </parent>
+
+    <properties>
+        <java.version>21</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <!-- Fabrica BCH -->
+        <bch.fabrica>seguros</bch.fabrica>
+
+        <!-- Cobertura demo (igual que template) -->
+        <sonar.coverage.exclusions>
+            **/Application.*, **/config/*.*, **/exceptions/*.*, **/enums/*.*, **/dtos/*.*,
+            **/entities/*.*, **/controllers/ExceptionHandlerController.*, **/services/impl/HelloServiceImpl.*
+        </sonar.coverage.exclusions>
+
+        <!-- Oracle Wallet (si lo usas, descomenta el bloque de deps más abajo)
+        <oracle.ojdbc.version>[19,20)</oracle.ojdbc.version>
+        -->
+
+        <!-- Relajar reglas demo (borrar al pasar a build-ci real) -->
+        <enforcer.bchrules.fail-version>false</enforcer.bchrules.fail-version>
+        <enforcer.bchrules.fail-changelog>false</enforcer.bchrules.fail-changelog>
+        <enforcer.bchrules.fail-readme>false</enforcer.bchrules.fail-readme>
+        <enforcer.bchrules.fail-fabrica>false</enforcer.bchrules.fail-fabrica>
+    </properties>
+
+    <!-- Año de creación -->
+    <inceptionYear>2025</inceptionYear>
+
+    <organization>
+        <name>Banco de Chile</name>
+        <url>https://www.bancochile.cl</url>
+    </organization>
+
+    <contributors>
+        <contributor>
+            <name>David Ahumada</name>
+            <email>arquitecto@bancookuchile.cl</email>
+            <roles><role>architect</role></roles>
+        </contributor>
+        <contributor>
+            <name>David Ahumada</name>
+            <email>lidertecnico@bancochile.cl</email>
+            <roles><role>tech-leader</role></roles>
+        </contributor>
+        <contributor>
+            <name>Juan Cabrera</name>
+            <email>productowner@bancochile.cl</email>
+            <roles><role>product-owner</role></roles>
+        </contributor>
+    </contributors>
+
+    <!-- Dependencias -->
+    <dependencies>
+        <!-- Spring Boot base -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+
+        <!-- Web REST -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Actuator -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- AOP -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
+        </dependency>
+
+        <!-- JPA -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!-- Spring Cloud: K8s Config y OpenFeign -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-kubernetes-client-config</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-openfeign</artifactId>
+        </dependency>
+
+        <!-- Bootstrap para ConfigMap -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-bootstrap</artifactId>
+        </dependency>
+
+        <!-- Reintentos -->
+        <dependency>
+            <groupId>org.springframework.retry</groupId>
+            <artifactId>spring-retry</artifactId>
+        </dependency>
+
+        <!-- OpenAPI / Swagger UI (versión administrada por parent) -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+        </dependency>
+
+        <!-- Lombok -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+
+        <!-- Record Builder -->
+        <dependency>
+            <groupId>io.soabase.record-builder</groupId>
+            <artifactId>record-builder-processor</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- (Opcional) Spring Boot Configuration Processor -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Oracle JDBC (Java 21-ready) -->
+        <dependency>
+            <groupId>com.oracle.database.jdbc</groupId>
+            <artifactId>ojdbc11</artifactId>
+            <version>23.5.0.24.07</version>
+        </dependency>
+
+        <!-- BCH libs -->
+        <dependency>
+            <groupId>cl.bch.cloud</groupId>
+            <artifactId>lib-ms-tracing</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cl.bch.cloud</groupId>
+            <artifactId>lib-ms-rest-error-handler</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cl.bch.cloud.logging</groupId>
+            <artifactId>lib-ms-log-estandar</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cl.bch.cloud.spring</groupId>
+            <artifactId>lib-yaml-property-source</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cl.bch.cloud.featureflags</groupId>
+            <artifactId>lib-ms-featureflags-loglevel</artifactId>
+        </dependency>
+
+        <!-- DevTools (solo local) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- Test (igual que template) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Oracle Credentials Wallet (descomentar si corresponde)
+        <dependency>
+            <groupId>com.oracle.ojdbc</groupId>
+            <artifactId>ojdbc8</artifactId>
+            <version>${oracle.ojdbc.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.oracle.ojdbc</groupId>
+                    <artifactId>simplefan</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.oracle.ojdbc</groupId>
+                    <artifactId>ons</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>com.oracle.ojdbc</groupId>
+            <artifactId>ucp</artifactId>
+            <version>${oracle.ojdbc.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.oracle.ojdbc</groupId>
+            <artifactId>oraclepki</artifactId>
+            <version>${oracle.ojdbc.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.oracle.ojdbc</groupId>
+            <artifactId>osdt_core</artifactId>
+            <version>${oracle.ojdbc.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.oracle.ojdbc</groupId>
+            <artifactId>osdt_cert</artifactId>
+            <version>${oracle.ojdbc.version}</version>
+        </dependency>
+        -->
+    </dependencies>
+
+    <!-- Build (igual al POM referencial del banco) -->
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <includes>
+                    <include>logback-spring.xml</include>
+                    <include>*.properties</include>
+                    <include>*.yml</include>
+                    <include>*.yaml</include>
+                </includes>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+    </build>
+
+</project>
